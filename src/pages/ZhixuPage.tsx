@@ -3,7 +3,6 @@ import IconBolt from '@douyinfe/semi-icons/lib/es/icons/IconBolt';
 import IconBookOpenStroked from '@douyinfe/semi-icons/lib/es/icons/IconBookOpenStroked';
 import IconCheckCircleStroked from '@douyinfe/semi-icons/lib/es/icons/IconCheckCircleStroked';
 import IconClockStroked from '@douyinfe/semi-icons/lib/es/icons/IconClockStroked';
-import IconCodeStroked from '@douyinfe/semi-icons/lib/es/icons/IconCodeStroked';
 import IconFile from '@douyinfe/semi-icons/lib/es/icons/IconFile';
 import IconFolderOpenStroked from '@douyinfe/semi-icons/lib/es/icons/IconFolderOpenStroked';
 import IconGlobe from '@douyinfe/semi-icons/lib/es/icons/IconGlobe';
@@ -20,11 +19,9 @@ import { useHomeEffects } from '../hooks/useHomeEffects';
 
 const heroModules = [
   { label: '深度调研', tone: 'blue', icon: IconSearchStroked },
-  { label: '写文档', tone: 'emerald', icon: IconFile },
-  { label: 'HTML 页面', tone: 'cyan', icon: IconCodeStroked },
+  { label: '文档与 HTML', tone: 'emerald', icon: IconFile },
   { label: '在线演示', tone: 'violet', icon: IconLayers },
-  { label: '知识库与资产', tone: 'indigo', icon: IconBookOpenStroked },
-  { label: '推荐模板', tone: 'violet', icon: IconTemplateStroked },
+  { label: '知识库与模板', tone: 'indigo', icon: IconBookOpenStroked },
 ] as const;
 
 const recentPreviewCards = [

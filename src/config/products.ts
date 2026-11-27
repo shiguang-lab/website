@@ -43,7 +43,7 @@ export const products: Product[] = [
     category: 'AI 知识与创作',
     description: '汇聚文档、知识与研究，让每次探索沉淀为可复用资产',
     icon: ZhixuMark,
-    tone: 'emerald',
+    tone: 'violet',
     href: ZHIXU_LANDING_PATH,
     available: true,
   },

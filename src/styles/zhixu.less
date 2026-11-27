@@ -42,14 +42,19 @@
   box-shadow: 0 14px 40px rgba(124, 92, 255, .48), inset 0 1px rgba(255, 255, 255, .4);
 }
 
-.zhixu-mark { position: relative; display: block; width: 32px; height: 32px; flex: 0 0 auto; }
-.zhixu-mark i { position: absolute; width: 15px; height: 20px; border: 1px solid currentColor; border-radius: 3px; }
-.zhixu-mark i:nth-child(1) { left: 0; top: 8px; color: #65d6a6; }
-.zhixu-mark i:nth-child(2) { left: 8px; top: 4px; color: #aeb5c3; background: #09090c; }
-.zhixu-mark i:nth-child(3) { left: 16px; top: 0; color: #a98cff; background: #09090c; }
-.zhixu-mark b { position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 50%; background: #65d6a6; box-shadow: 0 0 12px rgba(101, 214, 166, .55); }
-
-.product-menu-icon.emerald { color: #65d6a6; background: rgba(42, 139, 102, .13); }
+.zhixu-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #f472b6 0%, #a855f7 52%, #6366f1 100%);
+  box-shadow: 0 4px 14px rgba(168, 85, 247, .35), inset 0 1px rgba(255, 255, 255, .28);
+}
+.zhixu-mark svg { width: 72%; height: 72%; }
+.product-menu-icon .zhixu-mark { width: 26px; height: 26px; border-radius: 7px; }
 
 /* ---- Hero: 对齐真实黑紫玻璃态工作台 ---- */
 .zhixu-hero {
@@ -82,7 +87,7 @@
   color: #c7cbe2;
   font-size: 12px;
 }
-.zhixu-product-lockup .zhixu-mark { width: 22px; height: 22px; transform: scale(.78); transform-origin: center; }
+.zhixu-product-lockup .zhixu-mark { width: 22px; height: 22px; border-radius: 6px; }
 
 .zhixu-hero h1 {
   margin: 0;
@@ -147,22 +152,24 @@
   object-position: top left;
 }
 .zhixu-visual-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
   margin-top: 16px;
 }
 .zhixu-visual-pills span {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 5px 12px;
+  min-width: 0;
+  padding: 7px 10px;
   border: 1px solid rgba(168, 174, 212, .16);
   border-radius: 999px;
   background: rgba(15, 17, 32, .82);
   color: #b8bed4;
   font-size: 12px;
+  white-space: nowrap;
 }
 .zhixu-visual-pills svg { width: 13px; height: 13px; }
 .zhixu-visual-pills .tone-blue svg { color: var(--zhixu-blue); }
@@ -672,6 +679,7 @@
   .zhixu-hero h1 { font-size: 34px; }
   .zhixu-hero h1 br { display: none; }
   .zhixu-hero-actions .btn { flex: 1; min-width: 0; padding: 0 14px; font-size: 13px; }
+  .zhixu-visual-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zhixu-bento-section, .zhixu-lifecycle { padding: 68px 0; }
   .zhixu-bento-card, .zhixu-stage-panel { padding: 20px 18px; }
   .widget-recent-grid, .zhixu-stage-tabs { grid-template-columns: 1fr; }
