@@ -152,18 +152,18 @@
   object-position: top left;
 }
 .zhixu-visual-pills {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 520px;
+  margin: 16px auto 0;
 }
 .zhixu-visual-pills span {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  min-width: 0;
-  padding: 7px 10px;
+  padding: 5px 12px;
   border: 1px solid rgba(168, 174, 212, .16);
   border-radius: 999px;
   background: rgba(15, 17, 32, .82);
@@ -679,7 +679,6 @@
   .zhixu-hero h1 { font-size: 34px; }
   .zhixu-hero h1 br { display: none; }
   .zhixu-hero-actions .btn { flex: 1; min-width: 0; padding: 0 14px; font-size: 13px; }
-  .zhixu-visual-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zhixu-bento-section, .zhixu-lifecycle { padding: 68px 0; }
   .zhixu-bento-card, .zhixu-stage-panel { padding: 20px 18px; }
   .widget-recent-grid, .zhixu-stage-tabs { grid-template-columns: 1fr; }
