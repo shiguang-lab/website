@@ -239,7 +239,12 @@ export function AccountPage() {
 
   const handleAvatarChange = useMemoizedFn(async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setProfileMessage({ type: 'error', text: '头像图片不能超过 5MB。' });
+      return;
+    }
     setProfileMessage(null);
     const formData = new FormData();
     formData.append('file', file);
@@ -265,7 +270,13 @@ export function AccountPage() {
       setProfileMessage({ type: 'success', text: '头像已更新。' });
     } catch (error) {
       if (!isStatus(error, 401)) {
-        setProfileMessage({ type: 'error', text: '头像上传失败。' });
+        const code = error instanceof Error ? error.message : '';
+        const text = code === 'file_too_large_or_invalid'
+          ? '头像图片不能超过 5MB。'
+          : code === 'unsupported_file_type'
+            ? '仅支持 JPG、PNG、GIF 或 WebP 格式的图片。'
+            : '头像上传失败。';
+        setProfileMessage({ type: 'error', text });
       }
     }
   });
