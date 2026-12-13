@@ -268,6 +268,7 @@ export function AccountPage() {
       const result = await response.json() as { avatarURL: string };
       setProfile(prev => prev ? { ...prev, avatarURL: result.avatarURL } : prev);
       setProfileMessage({ type: 'success', text: '头像已更新。' });
+      await refreshAuth();
     } catch (error) {
       if (!isStatus(error, 401)) {
         const code = error instanceof Error ? error.message : '';

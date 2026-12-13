@@ -6,6 +6,7 @@ export interface AuthUser {
   displayName?: string;
   email?: string;
   preferredUsername?: string;
+  avatarURL?: string;
   entitlements?: string[];
   roles?: string[];
   platformRoles?: string[];

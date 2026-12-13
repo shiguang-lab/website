@@ -30,6 +30,7 @@ function AccountMenu() {
   const displayName = accountDisplayName(user);
   const secondary = accountSecondary(user, displayName);
   const initial = Array.from(displayName)[0]?.toUpperCase() || '光';
+  const avatarURL = user?.avatarURL?.trim();
 
   const handleLogout = async () => {
     if (loggingOut) return;
@@ -46,11 +47,19 @@ function AccountMenu() {
   return (
     <div className="header-account">
       <button className="header-account-trigger" type="button" aria-label={`当前账号: ${displayName}`}>
-        <span className="header-account-avatar" aria-hidden="true">{initial}</span>
+        {avatarURL ? (
+          <img src={avatarURL} alt="" className="header-account-avatar header-account-avatar-img" />
+        ) : (
+          <span className="header-account-avatar" aria-hidden="true">{initial}</span>
+        )}
       </button>
       <div className="header-account-panel">
         <div className="header-account-identity">
-          <span className="header-account-avatar large" aria-hidden="true">{initial}</span>
+          {avatarURL ? (
+            <img src={avatarURL} alt="" className="header-account-avatar large header-account-avatar-img" />
+          ) : (
+            <span className="header-account-avatar large" aria-hidden="true">{initial}</span>
+          )}
           <span><strong>{displayName}</strong><small>{secondary}</small></span>
         </div>
         <Link to="/portal">统一工作台 <IconExternalOpen aria-hidden="true" /></Link>
